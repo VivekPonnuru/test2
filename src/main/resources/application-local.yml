@@ -1,0 +1,96 @@
+# java -Dspring.profiles.active=default,dev -jar aaa.jar
+# https://stackoverflow.com/questions/37033129/spring-yml-file-for-specific-environment
+# https://stackoverflow.com/questions/33323837/database-application-yml-for-spring-boot-from-applications-properties
+server:
+  port: 1081 # use your own port number
+
+feign.logging.level: FULL
+
+spring:
+  datasource:
+    hikari:
+      minimumIdle: 10
+      maximumPoolSize: 30
+      connectionInitSql: "SELECT 1"
+    platform: "postgres"
+    url: "test"
+    username: "test"
+    password: "test"
+    driverClassName: "org.postgresql.Driver"
+  jpa:
+    properties:
+      hibernate:
+        default_schema: "lts_events"
+#        dialect: "com.lexipol.kms.service.user.jpa.jsonb.JsonbPostgresDialect"
+    database: "POSTGRESQL"
+    database-platform: "org.hibernate.dialect.PostgreSQL9Dialect"
+    show_sql: "true"
+    format_sql: "true"
+    hibernate:
+      ddl-auto: "validate"
+  liquibase:
+    # https://stackoverflow.com/questions/60683101/liquibase-problem-class-path-resource-db-changelog-db-changelog-master-yaml
+    enabled: false
+    drop-first: false
+    change-log: classpath:dbchangelog.xml
+    default-schema: lts_events
+  servlet:
+    multipart:
+      max-file-size: 10MB
+      max-request-size: 10MB
+
+# lts-dev-url
+lts:
+  svc:
+    url:
+      base:
+#        masterdata: http://lts-master-data.default.svc.cluster.local:8080/
+        masterdata: https://lts.dev.uptime.prcorpwork.com/api/masterdata/
+        #masterdata: http://localhost:1080/noAuth/
+#        alerts: http://lts-alerts.default.svc.cluster.local:8080/
+        alerts: https://lts.dev.uptime.prcorpwork.com/api/alerts/
+        #alerts: http://localhost:1084/
+      endpoint:
+        alerts:
+          sendMail: alertMainUserSubscriber/alerts
+        masterdata:
+          metaTagCode:
+            id: metatagcode/id/
+            uuid: metatagcode/
+          shopLocationsMap: shoplocation/shopLocationNames
+          assets:
+            unitMap: assetowner/units
+            user: assetowner/asset/
+            unitid: assetowner/asset/unitId/
+            assetUuids: assetowner/asset/uuids
+            fleetAssets: fleetAsset/assetByUuid/
+            getAssetOwnerByFleets: assetowner/getByFleet/
+            eventUnitIds: assetowner/eventUnitIds
+            getAssetOwners: assetowner/asset/getAssetOwners
+            getAssetOwnersByFleet: assetowner/fleet/uuids
+            assetLookUpV2_1: assetowner/asset/lookup/v2_1
+          metatagcode:
+            metaShortName: metatagcode/metaTag/metaShortName
+            getbydescription: metatagcode/getByDescription
+            fetchAll_Selected_MetaTagCodes_For_EventWorkItem: metatagcode/getSelectedMetaTagCodes
+            get_MetaTagCodes_For_WorkItemTypes: metatagcode/workItemTypes
+            check_All_MetaTagCodes_Created_For_WorkItemType: metatagcode/checkAllCreateCodesSaved
+            #getbydescription: masterdata/metatagcode/getByDescription
+            #getbydescription: metatagcode/getByDescription
+          metatagmaster:
+            metaTagCodesByGroup: metatagmaster/group/
+          shopLocation:
+            getByLocationUuid: shoplocation/
+
+#gateway:
+#  uri:
+#    prefix: "http://gateway-service:8080/api"
+
+# custom logging settings
+logging:
+  level:
+    com.progressrail: DEBUG
+    org.springframework: INFO
+    # Hides HHH000424: Disabling contextual LOB creation as createClob() method threw error
+    org.hibernate.engine.jdbc.env.internal.LobCreatorBuilderImpl: WARN
+    org.hibernate.engine.transaction.internal.TransactionImpl: DEBUG

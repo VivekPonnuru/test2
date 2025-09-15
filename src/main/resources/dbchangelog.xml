@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xmlns:ext="http://www.liquibase.org/xml/ns/dbchangelog-ext"
+        xmlns:pro="http://www.liquibase.org/xml/ns/pro"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+		http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.9.xsd
+		http://www.liquibase.org/xml/ns/dbchangelog-ext http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-ext.xsd
+		http://www.liquibase.org/xml/ns/pro http://www.liquibase.org/xml/ns/pro/liquibase-pro-4.9.xsd">
+
+    <!--
+    https://www.baeldung.com/liquibase-refactor-schema-of-java-app
+    https://docs.liquibase.com/tools-integrations/maven/home.html
+    https://docs.liquibase.com/tools-integrations/maven/getting-started-liquibase-maven.html
+    https://docs.liquibase.com/tools-integrations/maven/using-liquibase-and-maven-pom-file.html
+    https://docs.liquibase.com/tools-integrations/maven/workflows/creating-liquibase-projects-with-maven-postgresql.html
+    https://docs.liquibase.com/tools-integrations/maven/workflows/using-liquibase-maven-plugin-and-springboot.html
+    https://docs.liquibase.com/concepts/bestpractices.html
+    https://docs.liquibase.com/concepts/changelogs/attributes/labels.html
+    https://docs.liquibase.com/concepts/changelogs/attributes/include-all.html
+    https://docs.liquibase.com/concepts/changelogs/sql-format.html
+    https://docs.liquibase.com/concepts/connections/creating-config-properties.html
+    https://docs.liquibase.com/workflows/liquibase-community/using-liquibase-and-aws-rds.html
+    https://www.liquibase.com/blog/plain-sql
+    https://github.com/liquibase/liquibase/issues/2707
+    -->
+
+    <includeAll path="db/changelog/" relativeToChangelogFile="true" />
+</databaseChangeLog>
